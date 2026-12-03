@@ -151,6 +151,8 @@
 
     .roles span:nth-child(2)::before { background: #ff8c69; }
     .roles span:nth-child(3)::before { background: #7c5cff; }
+    .roles span:nth-child(4)::before { background: #ffd666; }
+    .roles span:nth-child(5)::before { background: #0a4fd1; }
 
     .roles span:hover {
       transform: translateY(-4px);
@@ -409,168 +411,46 @@
       color: rgba(1, 31, 75, 0.55);
     }
 
-    /* ---------- KSIĄŻKA ---------- */
-    .book-wrap {
+    /* ---------- TRZY PROSTOKĄTY W RZĘDZIE ---------- */
+    .skills-row {
       width: 100%;
-      max-width: 760px;
-      perspective: 1800px;
+      max-width: 1100px;
     }
 
-    .book {
-      position: relative;
-      aspect-ratio: 3 / 2.1;
-      transform-style: preserve-3d;
-      /* zamknięta książka jest przesunięta, żeby okładka była na środku */
-      transform: translateX(-25%);
-      transition: transform 1.2s cubic-bezier(0.4, 0.2, 0.2, 1);
-      cursor: pointer;
+    .skills-row .eyebrow {
+      margin-bottom: 28px;
     }
 
-    .book.open {
-      transform: translateX(0);
+    .essay {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
-    /* wspólny wygląd kartki */
-    .page,
-    .cover-back {
-      padding: 44px 36px;
-      text-align: left;
-      color: rgba(1, 31, 75, 0.82);
-    }
-
-    .page {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 50%;
-      height: 100%;
-      border-radius: 0 8px 8px 0;
-      /* cień przy grzbiecie */
-      background:
-        linear-gradient(to right, rgba(1, 31, 75, 0.14), transparent 12%),
-        #fffdf9;
-      box-shadow: 0 30px 60px -25px rgba(1, 31, 75, 0.35);
-    }
-
-    /* okładka: obraca się wokół grzbietu (lewej krawędzi) */
-    .cover {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 50%;
-      height: 100%;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      transform: rotateY(0deg) translateZ(1px);
-      transition: transform 1.2s cubic-bezier(0.4, 0.2, 0.2, 1);
-    }
-
-    .book.open .cover {
-      transform: rotateY(-180deg) translateZ(1px);
-    }
-
-    .cover-front,
-    .cover-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-
-    /* przód okładki */
-    .cover-front {
+    .tile {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 32px;
-      border-radius: 0 8px 8px 0;
-      color: #fff;
-      background:
-        radial-gradient(circle at 85% 10%, rgba(0, 184, 255, 0.2), transparent 45%),
-        linear-gradient(145deg, #02295f 0%, #011f4b 55%, #00122e 100%);
-      box-shadow:
-        inset 12px 0 14px -8px rgba(0, 0, 0, 0.45),
-        0 30px 60px -25px rgba(1, 31, 75, 0.5);
-    }
-
-    .cover-front::before,
-    .cover-front::after {
-      content: "";
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      border: 0 solid #00b8ff;
-    }
-
-    .cover-front::before {
-      top: 22px;
-      left: 28px;
-      border-top-width: 2px;
-      border-left-width: 2px;
-    }
-
-    .cover-front::after {
-      bottom: 22px;
-      right: 22px;
-      border-bottom-width: 2px;
-      border-right-width: 2px;
-    }
-
-    .cv-eyebrow {
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: #00b8ff;
-    }
-
-    .cv-title {
-      margin: 14px 0 0;
-      font-size: clamp(2.4rem, 7vw, 4rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-
-    .cv-line {
-      width: 60px;
-      height: 2px;
-      margin: 22px 0;
-      background: linear-gradient(90deg, #00b8ff, #7c5cff, #ff8c69);
-    }
-
-    .cv-sub {
-      max-width: 22ch;
-      font-size: 0.8rem;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.75);
-    }
-
-    /* lewa kartka = tył okładki, widoczny po otwarciu */
-    .cover-back {
-      transform: rotateY(180deg);
-      border-radius: 8px 0 0 8px;
-      background:
-        linear-gradient(to left, rgba(1, 31, 75, 0.14), transparent 12%),
-        #fffdf9;
+      justify-content: flex-start;
+      padding: 36px 28px;
+      text-align: left;
+      border-radius: 14px;
+      color: rgba(1, 31, 75, 0.82);
+      background: #fffdf9;
+      border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 30px 60px -25px rgba(1, 31, 75, 0.35);
     }
 
-    /* tekst na kartkach */
-    .page h3,
-    .cover-back h3 {
+    .tile h3 {
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       padding-bottom: 14px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: #011f4b;
     }
 
-    .page h3::after,
-    .cover-back h3::after {
+    .tile h3::after {
       content: "";
       position: absolute;
       left: 0;
@@ -580,107 +460,88 @@
       background: #00b8ff;
     }
 
-    .page p,
-    .cover-back p {
+    .tile ul {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .tile li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 10px;
       font-size: 0.84rem;
-      line-height: 1.7;
-      margin-bottom: 12px;
+      line-height: 1.6;
     }
 
-    /* duża pierwsza litera jak w gazecie */
-    .cover-back .drop::first-letter {
-      float: left;
-      padding-right: 8px;
-      font-size: 3.1em;
-      font-weight: 700;
-      line-height: 0.85;
-      color: #011f4b;
-    }
-
-    .page .quote {
-      margin-top: 16px;
-      padding-left: 14px;
-      border-left: 2px solid #ff8c69;
-      font-style: italic;
-      font-weight: 500;
-      color: #011f4b;
-    }
-
-    .pg {
+    .tile li::before {
+      content: "";
       position: absolute;
-      bottom: 18px;
       left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 0.62rem;
-      letter-spacing: 0.3em;
-      color: rgba(1, 31, 75, 0.4);
+      top: 0.55em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00b8ff;
     }
 
-    /* na węższych ekranach strony układają się jedna pod drugą, a okładka otwiera się w górę */
+    .tile li strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #011f4b;
+    }
+
+    .tile.dark li strong {
+      color: #fff;
+    }
+
+    .tile li:nth-child(3n+2)::before { background: #ff8c69; }
+    .tile li:nth-child(3n+3)::before { background: #7c5cff; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .tags span {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(1, 31, 75, 0.06);
+      border: 1px solid rgba(1, 31, 75, 0.1);
+      color: #011f4b;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* pierwszy prostokąt – ciemny */
+    .tile.dark {
+      color: rgba(255, 255, 255, 0.85);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(0, 184, 255, 0.2), transparent 45%),
+        linear-gradient(145deg, #02295f 0%, #011f4b 55%, #00122e 100%);
+    }
+
+    .tile.dark h3 {
+      color: #fff;
+    }
+
+    .tile.dark .tags span {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* na wąskich ekranach prostokąty układają się jeden pod drugim */
     @media (max-width: 860px) {
-      .book {
-        aspect-ratio: auto;
-        height: 780px;
-        transform: translateY(-25%);
-      }
-
-      .book.open {
-        transform: none;
-      }
-
-      .book + .hint {
-        transform: translateY(-195px);
-        transition: transform 1.2s cubic-bezier(0.4, 0.2, 0.2, 1);
-      }
-
-      .book.open + .hint {
-        transform: none;
-      }
-
-      .page {
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: auto;
-        width: 100%;
-        height: 50%;
-        padding: 30px 26px;
-        border-radius: 0 0 8px 8px;
-        background:
-          linear-gradient(to bottom, rgba(1, 31, 75, 0.14), transparent 8%),
-          #fffdf9;
-      }
-
-      .cover {
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: auto;
-        width: 100%;
-        height: 50%;
-        transform-origin: center top;
-        transform: rotateX(0deg) translateZ(1px);
-      }
-
-      .book.open .cover {
-        transform: rotateX(180deg) translateZ(1px);
-      }
-
-      .cover-front {
-        border-radius: 0 0 8px 8px;
-        box-shadow:
-          inset 0 12px 14px -8px rgba(0, 0, 0, 0.45),
-          0 30px 60px -25px rgba(1, 31, 75, 0.5);
-      }
-
-      .cover-back {
-        padding: 30px 26px;
-        transform: rotateX(180deg);
-        border-radius: 8px 8px 0 0;
-        background:
-          linear-gradient(to top, rgba(1, 31, 75, 0.14), transparent 8%),
-          #fffdf9;
+      .essay {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin: 0 auto;
       }
     }
 
@@ -714,6 +575,8 @@
         <span>Software Engineer</span>
         <span>Software Tester</span>
         <span>Automation Tester</span>
+        <span>ML Engineer</span>
+        <span>AI Engineer</span>
       </div>
     </div>
     <a class="scroll-hint" href="#card">Scroll</a>
@@ -732,6 +595,8 @@
             <span>Software Engineer</span>
             <span>Software Tester</span>
             <span>Automation Tester</span>
+            <span>ML Engineer</span>
+            <span>AI Engineer</span>
           </div>
           <p class="tagline">First of all, I'm a cognitive scientist.</p>
         </div>
@@ -765,37 +630,58 @@
   </section>
 
   <section id="book">
-    <div class="book-wrap">
-      <div class="book" tabindex="0" role="button" aria-label="Otwórz lub zamknij książkę">
+    <div class="skills-row">
+      <p class="eyebrow">AI &amp; Machine Learning</p>
 
-        <!-- prawa kartka -->
-        <div class="page">
-          <h3>Jak nie zostać w tyle</h3>
-          <p>Nie chodzi o wyścig z maszyną, tylko o to, by ją wykorzystać. Najwięcej zyskuje ten, kto potrafi zadać dobre pytanie, sprawdzić wynik i wziąć za niego odpowiedzialność.</p>
-          <p>Dlatego uczę się codziennie: testuję nowe narzędzia, automatyzuję powtarzalne zadania i zostawiam sobie to, co wymaga myślenia.</p>
-          <p class="quote">Technologia idzie naprzód. Warto iść razem z nią.</p>
-          <span class="pg">— 2 —</span>
+      <div class="essay">
+
+        <div class="tile dark">
+          <h3>Machine Learning</h3>
+          <ul>
+            <li><strong>Heart Disease Prediction</strong>Compared 10 algorithms with 5-fold cross-validation; tuned Random Forest with GridSearchCV to 98.05% accuracy.</li>
+            <li><strong>Histopathological Image Classification</strong>Classified images as cancerous or non-cancerous with SVM, Random Forest, kNN and CNN, prioritising recall to avoid missing cancerous cases.</li>
+          </ul>
+          <div class="tags">
+            <span>Scikit-learn</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>Model evaluation</span>
+          </div>
         </div>
 
-        <!-- okładka (przód) i lewa kartka (tył okładki) -->
-        <div class="cover">
-          <div class="cover-front">
-            <!--<p class="cv-eyebrow">Esej</p>-->
-            <h2 class="cv-title">Era AI</h2>
-            <span class="cv-line"></span>
-            <p class="cv-sub">Dostosuj się, zanim zostaniesz w tyle.</p>
+        <div class="tile">
+          <h3>Deep Learning &amp; Computer Vision</h3>
+          <ul>
+            <li><strong>DCGAN: AI-Based Cat Image Generation</strong>Trained a GAN on 15,747 images to generate synthetic cat pictures, with a custom GradientTape training loop.</li>
+            <li><strong>Image Denoising</strong>Built a convolutional autoencoder that removes noise from images.</li>
+            <li><strong>Grain Image Processing and Classification</strong>Created and published a grain image dataset on Kaggle, wrote the preprocessing and trained a CNN classifier.</li>
+          </ul>
+          <div class="tags">
+            <span>TensorFlow</span>
+            <span>Keras</span>
+            <span>PyTorch</span>
+            <span>OpenCV</span>
+            <span>GAN</span>
           </div>
+        </div>
 
-          <div class="cover-back">
-            <h3>Świat się zmienia</h3>
-            <p class="drop">Sztuczna inteligencja przestała być ciekawostką. Pisze kod, generuje testy i wyłapuje błędy szybciej, niż zdążymy wypić kawę. To nie chwilowa moda, tylko nowy sposób pracy, który już zmienia nasz zawód.</p>
-            <p>Kto to zignoruje, szybko zauważy, że pracuje wolniej niż inni, i to nie z powodu braku talentu.</p>
-            <span class="pg">— 1 —</span>
+        <div class="tile">
+          <h3>AI Automation &amp; Quality</h3>
+          <ul>
+            <li><strong>AI Automation Hackathon, Advartis &amp; Crowe</strong>1st place for solutions in Accounting and HR: VAT compliance checks and payment matching.</li>
+            <li><strong>AI Automation Internship, Advartis</strong>Automated invoice validation and data extraction from PDF and XML with Power Automate and Office Scripts.</li>
+            <li><strong>Machine Translation System Tester, Laniqo</strong>Tested a translation system with Pytest and Selenium, and tracked defects in Jira.</li>
+          </ul>
+          <div class="tags">
+            <span>Power Automate</span>
+            <span>Pytest</span>
+            <span>Selenium</span>
+            <span>Docker</span>
+            <span>LLMs</span>
           </div>
         </div>
 
       </div>
-      <p class="hint">Click to open or close</p>
     </div>
   </section>
 
@@ -834,36 +720,6 @@
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         toggleFlip();
-      }
-    });
-
-    // książka otwiera się, gdy sekcja wjedzie na ekran
-    const book = document.querySelector(".book");
-    let bookTimer;
-
-    new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        clearTimeout(bookTimer);
-
-        if (entry.isIntersecting) {
-          bookTimer = setTimeout(() => book.classList.add("open"), 600);
-        } else {
-          book.classList.remove("open");
-        }
-      });
-    }, { threshold: 0.4 }).observe(book.closest("section"));
-
-    // kliknięcie (lub Enter / spacja) otwiera i zamyka książkę ręcznie
-    function toggleBook() {
-      clearTimeout(bookTimer);
-      book.classList.toggle("open");
-    }
-
-    book.addEventListener("click", toggleBook);
-    book.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleBook();
       }
     });
   </script>
